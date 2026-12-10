@@ -81,23 +81,25 @@ class Reader:
 
     def take(self, n: int) -> bytes:
         """Вернуть следующие n байтов и сдвинуть курсор. Если байтов не хватает — LoadError."""
-        # TODO 1.1  Подсказка: срез  self.data[self.pos : self.pos + n]
-        raise NotImplementedError('Глава 1: Reader.take')
+        if self.pos + n > len(self.data):
+            raise LoadError(
+                f'файл оборван: нужно {n} байт в позиции {self.pos}, а всего {len(self.data)}'
+            )
+        chunk = self.data[self.pos:self.pos + n]
+        self.pos += n
+        return chunk
 
     def u8(self) -> int:
         """1 байт без знака (0…255)."""
-        # TODO 1.1
-        raise NotImplementedError('Глава 1: Reader.u8')
+        return int.from_bytes(self.take(1), 'big')
 
     def u16(self) -> int:
         """2 байта без знака, big-endian."""
-        # TODO 1.1  Подсказка: int.from_bytes(..., 'big')
-        raise NotImplementedError('Глава 1: Reader.u16')
+        return int.from_bytes(self.take(2), 'big')
 
     def u32(self) -> int:
         """4 байта без знака, big-endian."""
-        # TODO 1.1
-        raise NotImplementedError('Глава 1: Reader.u32')
+        return int.from_bytes(self.take(4), 'big')
 
 
 def load(data: bytes) -> Cartridge:
@@ -106,9 +108,41 @@ def load(data: bytes) -> Cartridge:
     Проверить: длину, сигнатуру KVNT, SHA-256 (последние 32 байта файла).
     При любой проблеме — raise LoadError('понятное сообщение').
     """
-    # TODO 1.2  Порядок полей: сигнатура, версия, владелец, тип, куча,
-    #           глобальные, точка входа, пул строк, код, контрольная сумма.
-    raise NotImplementedError('Глава 1: load')
+    if len(data) < 4 + 2 + 1 + 1 + 2 + 1 + 2 + 2 + 4 + 32:
+        raise LoadError('файл слишком короткий для картриджа .kv6')
+    if data[:4] != MAGIC:
+        raise LoadError(f'не та сигнатура: {data[:4]!r}, ожидалось {MAGIC!r}')
+
+    body, digest = data[:-32], data[-32:]
+    if hashlib.sha256(body).digest() != digest:
+        raise LoadError('контрольная сумма SHA-256 не сходится (файл повреждён)')
+
+    r = Reader(body)
+    r.take(4)
+    ver_major, ver_minor = r.u8(), r.u8()
+    olen = r.u8()
+    owner = r.take(olen).decode('utf-8')
+    kind = r.u8()
+    heap = r.u16()
+    nglobals = r.u8()
+    entry = r.u16()
+    ncon = r.u16()
+
+    consts = []
+    for _ in range(ncon):
+        n = r.u16()
+        consts.append(r.take(n).decode('utf-8'))
+
+    clen = r.u32()
+    code = r.take(clen)
+    if r.pos != len(body):
+        raise LoadError(f'после кода остались лишние байты: {len(body) - r.pos}')
+
+    return Cartridge(
+        owner=owner, kind=kind, heap=heap, nglobals=nglobals,
+        entry=entry, consts=consts, code=code,
+        version=(ver_major, ver_minor)
+    )
 
 
 # ════════════════════════════════════════════════════════════════════════
