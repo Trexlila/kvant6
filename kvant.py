@@ -347,12 +347,22 @@ class Heap:
         vm передаётся, чтобы сборщик мог спросить у машины корни (vm.roots())
         и номер текущей команды (vm.steps) для графика.
         """
-        # TODO 4.3  Проверить n (число, 1…4096), создать HeapObject, обновить
-        #           used / peak / allocated, добавить в self.objects,
-        #           записать в self.log (vm.steps, self.used, 'alloc').
+        if not (1 <= n <= 4096):
+            raise VMError(f'неверный размер массива: {n}')
+        need = n + 1
+        if not self.no_limit and self.used + need > self.capacity:
+            self.collect(vm)
+        if not self.no_limit and self.used + need > self.capacity:
+            raise VMError('OUT OF MEMORY')
+        obj = HeapObject(n, fill)
+        self.objects.append(obj)
+        self.used += need
+        self.peak = max(self.peak, self.used)
+        self.allocated += 1
+        self.log.append((vm.steps, self.used, 'alloc'))
+        return obj
         # TODO 6.3  Перед созданием: если не no_limit и used + (n+1) > capacity —
         #           self.collect(vm); если места всё равно нет — VMError('OUT OF MEMORY').
-        raise NotImplementedError('Глава 4: Heap.alloc')
 
     def collect(self, vm):
         """Сборка мусора «пометка и очистка» (mark & sweep). Глава 6."""
@@ -682,6 +692,30 @@ class VM:
         del self.stack[frame.base:]
         self.push(result)
         self.pc = frame.ret
+
+    def op_new(self, args):
+        n = self.pop_int()
+        obj = self.heap.alloc(n, self)
+        self.push(obj)
+
+    def op_len(self, args):
+        obj = self.pop_ref()
+        self.push(len(obj.items))
+
+    def op_getf(self, args):
+        idx = self.pop_int()
+        obj = self.pop_ref()
+        if not (0 <= idx < len(obj.items)):
+            raise VMError('индекс вне границ')
+        self.push(obj.items[idx])
+
+    def op_setf(self, args):
+        v = self.pop()
+        idx = self.pop_int()
+        obj = self.pop_ref()
+        if not (0 <= idx < len(obj.items)):
+            raise VMError('индекс вне границ')
+        obj.items[idx] = v
 
     # ── ГЛАВА 6: корни ──────────────────────────────────────────────────
     def roots(self):
