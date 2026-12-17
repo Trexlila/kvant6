@@ -213,8 +213,54 @@ def disassemble(cart: Cartridge) -> str:
     Метки L_XXXX — у адресов, на которые ведут переходы/вызовы, и у точки входа.
     Неизвестный байт печатается как  ??      0x40  и разбор идёт дальше со следующего байта.
     """
-    # TODO 2.2  Сделайте два прохода: сначала соберите адреса меток, потом печатайте.
-    raise NotImplementedError('Глава 2: disassemble')
+    labels = {cart.entry}
+    pc = 0
+    # Первый проход: собираем метки
+    while pc < len(cart.code):
+        d = decode(cart.code, pc)
+        if d is None:
+            pc += 1
+            continue
+        name, args, next_pc = d
+        if name in ('JMP', 'JZ', 'JNZ', 'CALL'):
+            labels.add(args[0])
+        pc = next_pc
+
+    lines = []
+    pc = 0
+    # Второй проход: печатаем
+    while pc < len(cart.code):
+        if pc in labels:
+            if pc == cart.entry:
+                lines.append(f'L_{pc:04X}:    ; точка входа')
+            else:
+                lines.append(f'L_{pc:04X}:')
+
+        d = decode(cart.code, pc)
+        if d is None:
+            lines.append(f'  {pc:04X}  ??      0x{cart.code[pc]:02X}')
+            pc += 1
+            continue
+
+        name, args, next_pc = d
+        s_args = []
+        for t, a in zip(OPCODES[cart.code[pc]][1], args):
+            if t == 'a':
+                s_args.append(f'L_{a:04X}')
+            else:
+                s_args.append(str(a))
+
+        op_str = f'{name:<8}'
+        if s_args:
+            op_str += ', '.join(s_args)
+
+        if name == 'PRINTS':
+            op_str += f'    ; {cart.consts[args[0]]!r}'
+
+        lines.append(f'  {pc:04X}  {op_str}')
+        pc = next_pc
+
+    return '\n'.join(lines) + '\n'
 
 
 # ════════════════════════════════════════════════════════════════════════
