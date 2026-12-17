@@ -497,8 +497,12 @@ class VM:
     def pop_ref(self) -> HeapObject:
         """Снять ССЫЛКУ на живой объект. Число — 'ожидалась ссылка';
         освобождённый объект — 'обращение к освобождённому объекту'."""
-        # TODO 4.3
-        raise NotImplementedError('Глава 4: VM.pop_ref')
+        v = self.pop()
+        if not isinstance(v, HeapObject):
+            raise VMError('ожидалась ссылка')
+        if not v.alive:
+            raise VMError('обращение к освобождённому объекту')
+        return v
 
     # ── ГЛАВА 3: главный цикл ───────────────────────────────────────────
     def step(self):
@@ -658,6 +662,26 @@ class VM:
         a = self.pop_int()
         if not a:
             raise VMError(f'ASSERT {args[0]} не прошёл')
+
+    def op_call(self, args):
+        target, nargs = args[0], args[1]
+        if len(self.frames) >= FRAME_LIMIT:
+            raise VMError('превышен лимит кадров')
+        frame = Frame(ret=self.pc, base=0)
+        for i in range(nargs - 1, -1, -1):
+            frame.locals[i] = self.pop()
+        frame.base = len(self.stack)
+        self.frames.append(frame)
+        self.pc = target
+
+    def op_ret(self, args):
+        if len(self.frames) == 1:
+            raise VMError('RET из главной программы')
+        frame = self.frames.pop()
+        result = self.pop()
+        del self.stack[frame.base:]
+        self.push(result)
+        self.pc = frame.ret
 
     # ── ГЛАВА 6: корни ──────────────────────────────────────────────────
     def roots(self):
