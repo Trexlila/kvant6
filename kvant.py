@@ -513,8 +513,22 @@ class VM:
         4. Если обработчик бросил VMError(msg), перебросить
            VMError(f'pc={pc:04X} {мнемоника}: {msg}') — чтобы было видно, где упало.
         """
-        # TODO 3.4
-        raise NotImplementedError('Глава 3: VM.step')
+        pc = self.pc
+        d = decode(self.code, pc)
+        if d is None:
+            raise VMError(f'pc={pc:04X}: неизвестная команда 0x{self.code[pc]:02X}')
+        name, args, next_pc = d
+
+        if name not in self.handlers:
+            raise VMError(f'pc={pc:04X}: неизвестная команда 0x{self.code[pc]:02X}')
+
+        self.steps += 1
+        self.pc = next_pc
+
+        try:
+            self.handlers[name](args)
+        except VMError as e:
+            raise VMError(f'pc={pc:04X} {name}: {e}')
 
     # ── обработчики команд ──────────────────────────────────────────────
     # Каждый получает список операндов args (может быть пустым).
