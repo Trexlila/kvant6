@@ -1,0 +1,2258 @@
+L_0000:
+  0000  GLOAD   0
+  0002  PUSH    1103515245
+  0007  MUL     
+  0008  PUSH    12345
+  000D  ADD     
+  000E  DUP     
+  000F  GSTORE  0
+  0011  PUSH    65536
+  0016  DIV     
+  0017  PUSH    8
+  001C  MOD     
+  001D  RET     
+L_001E:
+  001E  PUSH    0
+  0023  STORE   2
+  0025  PUSH    0
+  002A  STORE   3
+L_002C:
+  002C  LOAD    3
+  002E  LOAD    0
+  0030  LT      
+  0031  JZ      L_0082
+  0034  PUSH    2
+  0039  NEW     
+  003A  STORE   4
+  003C  LOAD    4
+  003E  PUSH    0
+  0043  LOAD    3
+  0045  LOAD    3
+  0047  MUL     
+  0048  LOAD    1
+  004A  PUSH    57120
+  004F  MUL     
+  0050  ADD     
+  0051  SETF    
+  0052  LOAD    4
+  0054  PUSH    1
+  0059  LOAD    2
+  005B  SETF    
+  005C  LOAD    4
+  005E  STORE   2
+  0060  PUSH    1
+  0065  NEW     
+  0066  DUP     
+  0067  PUSH    0
+  006C  PUSH    1
+  0071  NEW     
+  0072  SETF    
+  0073  LEN     
+  0074  POP     
+  0075  LOAD    3
+  0077  PUSH    1
+  007C  ADD     
+  007D  STORE   3
+  007F  JMP     L_002C
+L_0082:
+  0082  LOAD    2
+  0084  RET     
+L_0085:
+  0085  LOAD    0
+  0087  JNZ     L_0090
+  008A  PUSH    0
+  008F  RET     
+L_0090:
+  0090  LOAD    0
+  0092  PUSH    0
+  0097  GETF    
+  0098  LOAD    0
+  009A  PUSH    1
+  009F  GETF    
+  00A0  CALL    L_0085, 1
+  00A4  ADD     
+  00A5  RET     
+L_00A6:
+  00A6  PUSH    2
+  00AB  NEW     
+  00AC  STORE   1
+  00AE  LOAD    1
+  00B0  STORE   2
+  00B2  PUSH    1
+  00B7  STORE   3
+L_00B9:
+  00B9  LOAD    3
+  00BB  LOAD    0
+  00BD  LT      
+  00BE  JZ      L_00EE
+  00C1  PUSH    2
+  00C6  NEW     
+  00C7  STORE   4
+  00C9  LOAD    4
+  00CB  PUSH    0
+  00D0  LOAD    3
+  00D2  SETF    
+  00D3  LOAD    2
+  00D5  PUSH    1
+  00DA  LOAD    4
+  00DC  SETF    
+  00DD  LOAD    4
+  00DF  STORE   2
+  00E1  LOAD    3
+  00E3  PUSH    1
+  00E8  ADD     
+  00E9  STORE   3
+  00EB  JMP     L_00B9
+L_00EE:
+  00EE  LOAD    2
+  00F0  PUSH    1
+  00F5  LOAD    1
+  00F7  SETF    
+  00F8  LOAD    1
+  00FA  RET     
+L_00FB:
+  00FB  LOAD    0
+  00FD  PUSH    1
+  0102  GETF    
+  0103  STORE   1
+  0105  PUSH    1
+  010A  STORE   2
+L_010C:
+  010C  LOAD    1
+  010E  LOAD    0
+  0110  EQ      
+  0111  JNZ     L_012B
+  0114  LOAD    2
+  0116  PUSH    1
+  011B  ADD     
+  011C  STORE   2
+  011E  LOAD    1
+  0120  PUSH    1
+  0125  GETF    
+  0126  STORE   1
+  0128  JMP     L_010C
+L_012B:
+  012B  LOAD    2
+  012D  RET     
+L_012E:
+  012E  LOAD    0
+  0130  PUSH    0
+  0135  ADD     
+  0136  LOAD    1
+  0138  PUSH    0
+  013D  ADD     
+  013E  LOAD    2
+  0140  PIX     
+  0141  LOAD    0
+  0143  PUSH    1
+  0148  ADD     
+  0149  LOAD    1
+  014B  PUSH    0
+  0150  ADD     
+  0151  LOAD    2
+  0153  PIX     
+  0154  LOAD    0
+  0156  PUSH    0
+  015B  ADD     
+  015C  LOAD    1
+  015E  PUSH    1
+  0163  ADD     
+  0164  LOAD    2
+  0166  PIX     
+  0167  LOAD    0
+  0169  PUSH    1
+  016E  ADD     
+  016F  LOAD    1
+  0171  PUSH    1
+  0176  ADD     
+  0177  LOAD    2
+  0179  PIX     
+  017A  PUSH    0
+  017F  RET     
+L_0180:
+  0180  LOAD    0
+  0182  PUSH    10000
+  0187  MUL     
+  0188  LOAD    1
+  018A  PUSH    100
+  018F  MUL     
+  0190  ADD     
+  0191  LOAD    2
+  0193  ADD     
+  0194  RET     
+L_0195:
+  0195  PUSH    7
+  019A  PUSH    8
+  019F  PUSH    9
+  01A4  PUSH    409
+  01A9  RET     
+L_01AA:
+  01AA  LOAD    0
+  01AC  PUSH    2
+  01B1  LT      
+  01B2  JZ      L_01BB
+  01B5  PUSH    1
+  01BA  RET     
+L_01BB:
+  01BB  LOAD    0
+  01BD  LOAD    0
+  01BF  PUSH    1
+  01C4  SUB     
+  01C5  CALL    L_01AA, 1
+  01C9  MUL     
+  01CA  RET     
+L_01CB:
+  01CB  PUSH    1783
+  01D0  STORE   14
+  01D2  LOAD    14
+  01D4  RET     
+L_01D5:
+  01D5  GLOAD   6
+  01D7  PUSH    1103515245
+  01DC  MUL     
+  01DD  PUSH    12345
+  01E2  ADD     
+  01E3  DUP     
+  01E4  GSTORE  6
+  01E6  PUSH    65536
+  01EB  DIV     
+  01EC  PUSH    140
+  01F1  MOD     
+  01F2  PUSH    140
+  01F7  ADD     
+  01F8  PUSH    140
+  01FD  MOD     
+  01FE  LOAD    0
+  0200  SWAP    
+  0201  SUB     
+  0202  PUSH    140
+  0207  MOD     
+  0208  PUSH    140
+  020D  ADD     
+  020E  PUSH    140
+  0213  MOD     
+  0214  GLOAD   7
+  0216  SWAP    
+  0217  GETF    
+  0218  RET     
+L_0219:    ; точка входа
+  0219  PRINTS  0    ; 'КВАНТ-6 :: КАРТРИДЖ 25КИ400\n'
+  021C  PRINTS  1    ; 'САМОТЕСТ-1 '
+  021F  PUSH    674
+  0224  PUSH    101
+  0229  ADD     
+  022A  PUSH    775
+  022F  EQ      
+  0230  ASSERT  1
+  0233  PUSH    46
+  0238  PRINTC  
+  0239  PUSH    284
+  023E  PUSH    911
+  0243  SUB     
+  0244  PUSH    -627
+  0249  EQ      
+  024A  ASSERT  2
+  024D  PUSH    2147483633
+  0252  PUSH    159
+  0257  ADD     
+  0258  PUSH    -2147483504
+  025D  EQ      
+  025E  ASSERT  3
+  0261  PUSH    46
+  0266  PRINTC  
+  0267  PUSH    95
+  026C  PUSH    35
+  0271  MUL     
+  0272  PUSH    3325
+  0277  EQ      
+  0278  ASSERT  4
+  027B  PUSH    54114
+  0280  PUSH    43868
+  0285  MUL     
+  0286  PUSH    -1921094344
+  028B  EQ      
+  028C  ASSERT  5
+  028F  PUSH    46
+  0294  PRINTC  
+  0295  PUSH    876
+  029A  PUSH    8
+  029F  DIV     
+  02A0  PUSH    109
+  02A5  EQ      
+  02A6  ASSERT  6
+  02A9  PUSH    -93
+  02AE  PUSH    5
+  02B3  DIV     
+  02B4  PUSH    -18
+  02B9  EQ      
+  02BA  ASSERT  7
+  02BD  PUSH    46
+  02C2  PRINTC  
+  02C3  PUSH    93
+  02C8  PUSH    -5
+  02CD  DIV     
+  02CE  PUSH    -18
+  02D3  EQ      
+  02D4  ASSERT  8
+  02D7  PUSH    -47
+  02DC  PUSH    5
+  02E1  MOD     
+  02E2  PUSH    -2
+  02E7  EQ      
+  02E8  ASSERT  9
+  02EB  PUSH    46
+  02F0  PRINTC  
+  02F1  PUSH    47
+  02F6  PUSH    -5
+  02FB  MOD     
+  02FC  PUSH    2
+  0301  EQ      
+  0302  ASSERT  10
+  0305  PUSH    -2147483648
+  030A  PUSH    -1
+  030F  DIV     
+  0310  PUSH    -2147483648
+  0315  EQ      
+  0316  ASSERT  11
+  0319  PUSH    46
+  031E  PRINTC  
+  031F  PUSH    -2147483648
+  0324  PUSH    -1
+  0329  MOD     
+  032A  PUSH    0
+  032F  EQ      
+  0330  ASSERT  12
+  0333  PUSH    -2147483648
+  0338  NEG     
+  0339  PUSH    -2147483648
+  033E  EQ      
+  033F  ASSERT  13
+  0342  PUSH    46
+  0347  PRINTC  
+  0348  PUSH    7544
+  034D  NEG     
+  034E  PUSH    -7544
+  0353  EQ      
+  0354  ASSERT  14
+  0357  PUSH    3
+  035C  PUSH    82
+  0361  LT      
+  0362  ASSERT  15
+  0365  PUSH    46
+  036A  PRINTC  
+  036B  PUSH    82
+  0370  PUSH    3
+  0375  GT      
+  0376  ASSERT  16
+  0379  PUSH    3
+  037E  PUSH    3
+  0383  LT      
+  0384  NOT     
+  0385  ASSERT  17
+  0388  PUSH    46
+  038D  PRINTC  
+  038E  PUSH    0
+  0393  NOT     
+  0394  PUSH    82
+  0399  NOT     
+  039A  NOT     
+  039B  EQ      
+  039C  ASSERT  18
+  039F  PUSH    70
+  03A4  PUSH    548
+  03A9  SWAP    
+  03AA  SUB     
+  03AB  PUSH    478
+  03B0  EQ      
+  03B1  ASSERT  19
+  03B4  PUSH    46
+  03B9  PRINTC  
+  03BA  PUSH    55
+  03BF  DUP     
+  03C0  MUL     
+  03C1  PUSH    3025
+  03C6  EQ      
+  03C7  ASSERT  20
+  03CA  PUSH    70
+  03CF  PUSH    548
+  03D4  POP     
+  03D5  PUSH    70
+  03DA  EQ      
+  03DB  ASSERT  21
+  03DE  PUSH    46
+  03E3  PRINTC  
+  03E4  PUSH    0
+  03E9  JZ      L_03F4
+  03EC  PUSH    0
+  03F1  ASSERT  22
+L_03F4:
+  03F4  PUSH    -70
+  03F9  JNZ     L_0404
+  03FC  PUSH    0
+  0401  ASSERT  23
+L_0404:
+  0404  PUSH    46
+  0409  PRINTC  
+  040A  PUSH    70
+  040F  JZ      L_0415
+  0412  JMP     L_041D
+L_0415:
+  0415  PUSH    0
+  041A  ASSERT  24
+L_041D:
+  041D  PUSH    3
+  0422  NEW     
+  0423  STORE   15
+  0425  LOAD    15
+  0427  LEN     
+  0428  PUSH    3
+  042D  EQ      
+  042E  ASSERT  25
+  0431  PUSH    46
+  0436  PRINTC  
+  0437  LOAD    15
+  0439  PUSH    1
+  043E  GETF    
+  043F  PUSH    0
+  0444  EQ      
+  0445  ASSERT  26
+  0448  LOAD    15
+  044A  PUSH    2
+  044F  PUSH    1983
+  0454  SETF    
+  0455  LOAD    15
+  0457  PUSH    2
+  045C  GETF    
+  045D  PUSH    1983
+  0462  EQ      
+  0463  ASSERT  27
+  0466  PUSH    46
+  046B  PRINTC  
+  046C  LOAD    15
+  046E  LOAD    15
+  0470  EQ      
+  0471  ASSERT  28
+  0474  LOAD    15
+  0476  PUSH    3
+  047B  NEW     
+  047C  EQ      
+  047D  NOT     
+  047E  ASSERT  29
+  0481  PUSH    46
+  0486  PRINTC  
+  0487  LOAD    15
+  0489  PUSH    0
+  048E  EQ      
+  048F  NOT     
+  0490  ASSERT  30
+  0493  LOAD    15
+  0495  JNZ     L_04A0
+  0498  PUSH    0
+  049D  ASSERT  31
+L_04A0:
+  04A0  PUSH    0
+  04A5  STORE   15
+  04A7  PUSH    46
+  04AC  PRINTC  
+  04AD  PUSH    14
+  04B2  PUSH    76
+  04B7  PUSH    31
+  04BC  CALL    L_0180, 3
+  04C0  PUSH    147631
+  04C5  EQ      
+  04C6  ASSERT  32
+  04C9  PUSH    111
+  04CE  CALL    L_0195, 0
+  04D2  PUSH    409
+  04D7  EQ      
+  04D8  ASSERT  33
+  04DB  PUSH    46
+  04E0  PRINTC  
+  04E1  PUSH    111
+  04E6  EQ      
+  04E7  ASSERT  34
+  04EA  PUSH    8
+  04EF  CALL    L_01AA, 1
+  04F3  PUSH    40320
+  04F8  EQ      
+  04F9  ASSERT  35
+  04FC  PUSH    30
+  0501  STORE   14
+  0503  PUSH    46
+  0508  PRINTC  
+  0509  CALL    L_01CB, 0
+  050D  PUSH    1783
+  0512  EQ      
+  0513  ASSERT  36
+  0516  LOAD    14
+  0518  PUSH    30
+  051D  EQ      
+  051E  ASSERT  37
+  0521  PUSH    46
+  0526  PRINTC  
+  0527  PUSH    1983
+  052C  GSTORE  6
+  052E  GLOAD   6
+  0530  PUSH    1983
+  0535  EQ      
+  0536  ASSERT  38
+  0539  PUSH    0
+  053E  GSTORE  6
+  0540  PRINTS  2    ; ' OK\n'
+  0543  PUSH    140
+  0548  NEW     
+  0549  GSTORE  7
+  054B  GLOAD   7
+  054D  PUSH    0
+  0552  PUSH    1040
+  0557  SETF    
+  0558  GLOAD   7
+  055A  PUSH    1
+  055F  PUSH    1041
+  0564  SETF    
+  0565  GLOAD   7
+  0567  PUSH    2
+  056C  PUSH    1042
+  0571  SETF    
+  0572  GLOAD   7
+  0574  PUSH    3
+  0579  PUSH    1043
+  057E  SETF    
+  057F  GLOAD   7
+  0581  PUSH    4
+  0586  PUSH    1044
+  058B  SETF    
+  058C  GLOAD   7
+  058E  PUSH    5
+  0593  PUSH    1045
+  0598  SETF    
+  0599  GLOAD   7
+  059B  PUSH    6
+  05A0  PUSH    1025
+  05A5  SETF    
+  05A6  GLOAD   7
+  05A8  PUSH    7
+  05AD  PUSH    1046
+  05B2  SETF    
+  05B3  GLOAD   7
+  05B5  PUSH    8
+  05BA  PUSH    1047
+  05BF  SETF    
+  05C0  GLOAD   7
+  05C2  PUSH    9
+  05C7  PUSH    1048
+  05CC  SETF    
+  05CD  GLOAD   7
+  05CF  PUSH    10
+  05D4  PUSH    1049
+  05D9  SETF    
+  05DA  GLOAD   7
+  05DC  PUSH    11
+  05E1  PUSH    1050
+  05E6  SETF    
+  05E7  GLOAD   7
+  05E9  PUSH    12
+  05EE  PUSH    1051
+  05F3  SETF    
+  05F4  GLOAD   7
+  05F6  PUSH    13
+  05FB  PUSH    1052
+  0600  SETF    
+  0601  GLOAD   7
+  0603  PUSH    14
+  0608  PUSH    1053
+  060D  SETF    
+  060E  GLOAD   7
+  0610  PUSH    15
+  0615  PUSH    1054
+  061A  SETF    
+  061B  GLOAD   7
+  061D  PUSH    16
+  0622  PUSH    1055
+  0627  SETF    
+  0628  GLOAD   7
+  062A  PUSH    17
+  062F  PUSH    1056
+  0634  SETF    
+  0635  GLOAD   7
+  0637  PUSH    18
+  063C  PUSH    1057
+  0641  SETF    
+  0642  GLOAD   7
+  0644  PUSH    19
+  0649  PUSH    1058
+  064E  SETF    
+  064F  GLOAD   7
+  0651  PUSH    20
+  0656  PUSH    1059
+  065B  SETF    
+  065C  GLOAD   7
+  065E  PUSH    21
+  0663  PUSH    1060
+  0668  SETF    
+  0669  GLOAD   7
+  066B  PUSH    22
+  0670  PUSH    1061
+  0675  SETF    
+  0676  GLOAD   7
+  0678  PUSH    23
+  067D  PUSH    1062
+  0682  SETF    
+  0683  GLOAD   7
+  0685  PUSH    24
+  068A  PUSH    1063
+  068F  SETF    
+  0690  GLOAD   7
+  0692  PUSH    25
+  0697  PUSH    1064
+  069C  SETF    
+  069D  GLOAD   7
+  069F  PUSH    26
+  06A4  PUSH    1065
+  06A9  SETF    
+  06AA  GLOAD   7
+  06AC  PUSH    27
+  06B1  PUSH    1066
+  06B6  SETF    
+  06B7  GLOAD   7
+  06B9  PUSH    28
+  06BE  PUSH    1067
+  06C3  SETF    
+  06C4  GLOAD   7
+  06C6  PUSH    29
+  06CB  PUSH    1068
+  06D0  SETF    
+  06D1  GLOAD   7
+  06D3  PUSH    30
+  06D8  PUSH    1069
+  06DD  SETF    
+  06DE  GLOAD   7
+  06E0  PUSH    31
+  06E5  PUSH    1070
+  06EA  SETF    
+  06EB  GLOAD   7
+  06ED  PUSH    32
+  06F2  PUSH    1071
+  06F7  SETF    
+  06F8  GLOAD   7
+  06FA  PUSH    33
+  06FF  PUSH    1072
+  0704  SETF    
+  0705  GLOAD   7
+  0707  PUSH    34
+  070C  PUSH    1073
+  0711  SETF    
+  0712  GLOAD   7
+  0714  PUSH    35
+  0719  PUSH    1074
+  071E  SETF    
+  071F  GLOAD   7
+  0721  PUSH    36
+  0726  PUSH    1075
+  072B  SETF    
+  072C  GLOAD   7
+  072E  PUSH    37
+  0733  PUSH    1076
+  0738  SETF    
+  0739  GLOAD   7
+  073B  PUSH    38
+  0740  PUSH    1077
+  0745  SETF    
+  0746  GLOAD   7
+  0748  PUSH    39
+  074D  PUSH    1105
+  0752  SETF    
+  0753  GLOAD   7
+  0755  PUSH    40
+  075A  PUSH    1078
+  075F  SETF    
+  0760  GLOAD   7
+  0762  PUSH    41
+  0767  PUSH    1079
+  076C  SETF    
+  076D  GLOAD   7
+  076F  PUSH    42
+  0774  PUSH    1080
+  0779  SETF    
+  077A  GLOAD   7
+  077C  PUSH    43
+  0781  PUSH    1081
+  0786  SETF    
+  0787  GLOAD   7
+  0789  PUSH    44
+  078E  PUSH    1082
+  0793  SETF    
+  0794  GLOAD   7
+  0796  PUSH    45
+  079B  PUSH    1083
+  07A0  SETF    
+  07A1  GLOAD   7
+  07A3  PUSH    46
+  07A8  PUSH    1084
+  07AD  SETF    
+  07AE  GLOAD   7
+  07B0  PUSH    47
+  07B5  PUSH    1085
+  07BA  SETF    
+  07BB  GLOAD   7
+  07BD  PUSH    48
+  07C2  PUSH    1086
+  07C7  SETF    
+  07C8  GLOAD   7
+  07CA  PUSH    49
+  07CF  PUSH    1087
+  07D4  SETF    
+  07D5  GLOAD   7
+  07D7  PUSH    50
+  07DC  PUSH    1088
+  07E1  SETF    
+  07E2  GLOAD   7
+  07E4  PUSH    51
+  07E9  PUSH    1089
+  07EE  SETF    
+  07EF  GLOAD   7
+  07F1  PUSH    52
+  07F6  PUSH    1090
+  07FB  SETF    
+  07FC  GLOAD   7
+  07FE  PUSH    53
+  0803  PUSH    1091
+  0808  SETF    
+  0809  GLOAD   7
+  080B  PUSH    54
+  0810  PUSH    1092
+  0815  SETF    
+  0816  GLOAD   7
+  0818  PUSH    55
+  081D  PUSH    1093
+  0822  SETF    
+  0823  GLOAD   7
+  0825  PUSH    56
+  082A  PUSH    1094
+  082F  SETF    
+  0830  GLOAD   7
+  0832  PUSH    57
+  0837  PUSH    1095
+  083C  SETF    
+  083D  GLOAD   7
+  083F  PUSH    58
+  0844  PUSH    1096
+  0849  SETF    
+  084A  GLOAD   7
+  084C  PUSH    59
+  0851  PUSH    1097
+  0856  SETF    
+  0857  GLOAD   7
+  0859  PUSH    60
+  085E  PUSH    1098
+  0863  SETF    
+  0864  GLOAD   7
+  0866  PUSH    61
+  086B  PUSH    1099
+  0870  SETF    
+  0871  GLOAD   7
+  0873  PUSH    62
+  0878  PUSH    1100
+  087D  SETF    
+  087E  GLOAD   7
+  0880  PUSH    63
+  0885  PUSH    1101
+  088A  SETF    
+  088B  GLOAD   7
+  088D  PUSH    64
+  0892  PUSH    1102
+  0897  SETF    
+  0898  GLOAD   7
+  089A  PUSH    65
+  089F  PUSH    1103
+  08A4  SETF    
+  08A5  GLOAD   7
+  08A7  PUSH    66
+  08AC  PUSH    32
+  08B1  SETF    
+  08B2  GLOAD   7
+  08B4  PUSH    67
+  08B9  PUSH    46
+  08BE  SETF    
+  08BF  GLOAD   7
+  08C1  PUSH    68
+  08C6  PUSH    44
+  08CB  SETF    
+  08CC  GLOAD   7
+  08CE  PUSH    69
+  08D3  PUSH    33
+  08D8  SETF    
+  08D9  GLOAD   7
+  08DB  PUSH    70
+  08E0  PUSH    63
+  08E5  SETF    
+  08E6  GLOAD   7
+  08E8  PUSH    71
+  08ED  PUSH    45
+  08F2  SETF    
+  08F3  GLOAD   7
+  08F5  PUSH    72
+  08FA  PUSH    8212
+  08FF  SETF    
+  0900  GLOAD   7
+  0902  PUSH    73
+  0907  PUSH    58
+  090C  SETF    
+  090D  GLOAD   7
+  090F  PUSH    74
+  0914  PUSH    59
+  0919  SETF    
+  091A  GLOAD   7
+  091C  PUSH    75
+  0921  PUSH    40
+  0926  SETF    
+  0927  GLOAD   7
+  0929  PUSH    76
+  092E  PUSH    41
+  0933  SETF    
+  0934  GLOAD   7
+  0936  PUSH    77
+  093B  PUSH    8230
+  0940  SETF    
+  0941  GLOAD   7
+  0943  PUSH    78
+  0948  PUSH    48
+  094D  SETF    
+  094E  GLOAD   7
+  0950  PUSH    79
+  0955  PUSH    49
+  095A  SETF    
+  095B  GLOAD   7
+  095D  PUSH    80
+  0962  PUSH    50
+  0967  SETF    
+  0968  GLOAD   7
+  096A  PUSH    81
+  096F  PUSH    51
+  0974  SETF    
+  0975  GLOAD   7
+  0977  PUSH    82
+  097C  PUSH    52
+  0981  SETF    
+  0982  GLOAD   7
+  0984  PUSH    83
+  0989  PUSH    53
+  098E  SETF    
+  098F  GLOAD   7
+  0991  PUSH    84
+  0996  PUSH    54
+  099B  SETF    
+  099C  GLOAD   7
+  099E  PUSH    85
+  09A3  PUSH    55
+  09A8  SETF    
+  09A9  GLOAD   7
+  09AB  PUSH    86
+  09B0  PUSH    56
+  09B5  SETF    
+  09B6  GLOAD   7
+  09B8  PUSH    87
+  09BD  PUSH    57
+  09C2  SETF    
+  09C3  GLOAD   7
+  09C5  PUSH    88
+  09CA  PUSH    65
+  09CF  SETF    
+  09D0  GLOAD   7
+  09D2  PUSH    89
+  09D7  PUSH    66
+  09DC  SETF    
+  09DD  GLOAD   7
+  09DF  PUSH    90
+  09E4  PUSH    67
+  09E9  SETF    
+  09EA  GLOAD   7
+  09EC  PUSH    91
+  09F1  PUSH    68
+  09F6  SETF    
+  09F7  GLOAD   7
+  09F9  PUSH    92
+  09FE  PUSH    69
+  0A03  SETF    
+  0A04  GLOAD   7
+  0A06  PUSH    93
+  0A0B  PUSH    70
+  0A10  SETF    
+  0A11  GLOAD   7
+  0A13  PUSH    94
+  0A18  PUSH    71
+  0A1D  SETF    
+  0A1E  GLOAD   7
+  0A20  PUSH    95
+  0A25  PUSH    72
+  0A2A  SETF    
+  0A2B  GLOAD   7
+  0A2D  PUSH    96
+  0A32  PUSH    73
+  0A37  SETF    
+  0A38  GLOAD   7
+  0A3A  PUSH    97
+  0A3F  PUSH    74
+  0A44  SETF    
+  0A45  GLOAD   7
+  0A47  PUSH    98
+  0A4C  PUSH    75
+  0A51  SETF    
+  0A52  GLOAD   7
+  0A54  PUSH    99
+  0A59  PUSH    76
+  0A5E  SETF    
+  0A5F  GLOAD   7
+  0A61  PUSH    100
+  0A66  PUSH    77
+  0A6B  SETF    
+  0A6C  GLOAD   7
+  0A6E  PUSH    101
+  0A73  PUSH    78
+  0A78  SETF    
+  0A79  GLOAD   7
+  0A7B  PUSH    102
+  0A80  PUSH    79
+  0A85  SETF    
+  0A86  GLOAD   7
+  0A88  PUSH    103
+  0A8D  PUSH    80
+  0A92  SETF    
+  0A93  GLOAD   7
+  0A95  PUSH    104
+  0A9A  PUSH    81
+  0A9F  SETF    
+  0AA0  GLOAD   7
+  0AA2  PUSH    105
+  0AA7  PUSH    82
+  0AAC  SETF    
+  0AAD  GLOAD   7
+  0AAF  PUSH    106
+  0AB4  PUSH    83
+  0AB9  SETF    
+  0ABA  GLOAD   7
+  0ABC  PUSH    107
+  0AC1  PUSH    84
+  0AC6  SETF    
+  0AC7  GLOAD   7
+  0AC9  PUSH    108
+  0ACE  PUSH    85
+  0AD3  SETF    
+  0AD4  GLOAD   7
+  0AD6  PUSH    109
+  0ADB  PUSH    86
+  0AE0  SETF    
+  0AE1  GLOAD   7
+  0AE3  PUSH    110
+  0AE8  PUSH    87
+  0AED  SETF    
+  0AEE  GLOAD   7
+  0AF0  PUSH    111
+  0AF5  PUSH    88
+  0AFA  SETF    
+  0AFB  GLOAD   7
+  0AFD  PUSH    112
+  0B02  PUSH    89
+  0B07  SETF    
+  0B08  GLOAD   7
+  0B0A  PUSH    113
+  0B0F  PUSH    90
+  0B14  SETF    
+  0B15  GLOAD   7
+  0B17  PUSH    114
+  0B1C  PUSH    97
+  0B21  SETF    
+  0B22  GLOAD   7
+  0B24  PUSH    115
+  0B29  PUSH    98
+  0B2E  SETF    
+  0B2F  GLOAD   7
+  0B31  PUSH    116
+  0B36  PUSH    99
+  0B3B  SETF    
+  0B3C  GLOAD   7
+  0B3E  PUSH    117
+  0B43  PUSH    100
+  0B48  SETF    
+  0B49  GLOAD   7
+  0B4B  PUSH    118
+  0B50  PUSH    101
+  0B55  SETF    
+  0B56  GLOAD   7
+  0B58  PUSH    119
+  0B5D  PUSH    102
+  0B62  SETF    
+  0B63  GLOAD   7
+  0B65  PUSH    120
+  0B6A  PUSH    103
+  0B6F  SETF    
+  0B70  GLOAD   7
+  0B72  PUSH    121
+  0B77  PUSH    104
+  0B7C  SETF    
+  0B7D  GLOAD   7
+  0B7F  PUSH    122
+  0B84  PUSH    105
+  0B89  SETF    
+  0B8A  GLOAD   7
+  0B8C  PUSH    123
+  0B91  PUSH    106
+  0B96  SETF    
+  0B97  GLOAD   7
+  0B99  PUSH    124
+  0B9E  PUSH    107
+  0BA3  SETF    
+  0BA4  GLOAD   7
+  0BA6  PUSH    125
+  0BAB  PUSH    108
+  0BB0  SETF    
+  0BB1  GLOAD   7
+  0BB3  PUSH    126
+  0BB8  PUSH    109
+  0BBD  SETF    
+  0BBE  GLOAD   7
+  0BC0  PUSH    127
+  0BC5  PUSH    110
+  0BCA  SETF    
+  0BCB  GLOAD   7
+  0BCD  PUSH    128
+  0BD2  PUSH    111
+  0BD7  SETF    
+  0BD8  GLOAD   7
+  0BDA  PUSH    129
+  0BDF  PUSH    112
+  0BE4  SETF    
+  0BE5  GLOAD   7
+  0BE7  PUSH    130
+  0BEC  PUSH    113
+  0BF1  SETF    
+  0BF2  GLOAD   7
+  0BF4  PUSH    131
+  0BF9  PUSH    114
+  0BFE  SETF    
+  0BFF  GLOAD   7
+  0C01  PUSH    132
+  0C06  PUSH    115
+  0C0B  SETF    
+  0C0C  GLOAD   7
+  0C0E  PUSH    133
+  0C13  PUSH    116
+  0C18  SETF    
+  0C19  GLOAD   7
+  0C1B  PUSH    134
+  0C20  PUSH    117
+  0C25  SETF    
+  0C26  GLOAD   7
+  0C28  PUSH    135
+  0C2D  PUSH    118
+  0C32  SETF    
+  0C33  GLOAD   7
+  0C35  PUSH    136
+  0C3A  PUSH    119
+  0C3F  SETF    
+  0C40  GLOAD   7
+  0C42  PUSH    137
+  0C47  PUSH    120
+  0C4C  SETF    
+  0C4D  GLOAD   7
+  0C4F  PUSH    138
+  0C54  PUSH    121
+  0C59  SETF    
+  0C5A  GLOAD   7
+  0C5C  PUSH    139
+  0C61  PUSH    122
+  0C66  SETF    
+  0C67  PRINTS  3    ; 'ПАМЯТЬ '
+  0C6A  PUSH    4
+  0C6F  NEW     
+  0C70  GSTORE  2
+  0C72  PUSH    0
+  0C77  GSTORE  1
+  0C79  PUSH    0
+  0C7E  STORE   0
+L_0C80:
+  0C80  LOAD    0
+  0C82  PUSH    15
+  0C87  LT      
+  0C88  JZ      L_0D10
+  0C8B  LOAD    0
+  0C8D  PUSH    9
+  0C92  MUL     
+  0C93  PUSH    19
+  0C98  MOD     
+  0C99  PUSH    19
+  0C9E  ADD     
+  0C9F  STORE   1
+  0CA1  LOAD    1
+  0CA3  LOAD    0
+  0CA5  CALL    L_001E, 2
+  0CA9  STORE   2
+  0CAB  LOAD    2
+  0CAD  CALL    L_0085, 1
+  0CB1  STORE   3
+  0CB3  GLOAD   1
+  0CB5  PUSH    31
+  0CBA  MUL     
+  0CBB  LOAD    3
+  0CBD  ADD     
+  0CBE  GSTORE  1
+  0CC0  LOAD    0
+  0CC2  PUSH    4
+  0CC7  MOD     
+  0CC8  PUSH    8
+  0CCD  ADD     
+  0CCE  CALL    L_00A6, 1
+  0CD2  STORE   4
+  0CD4  LOAD    4
+  0CD6  CALL    L_00FB, 1
+  0CDA  GLOAD   1
+  0CDC  ADD     
+  0CDD  GSTORE  1
+  0CDF  LOAD    0
+  0CE1  PUSH    4
+  0CE6  MOD     
+  0CE7  JNZ     L_0CFD
+  0CEA  GLOAD   2
+  0CEC  LOAD    0
+  0CEE  PUSH    4
+  0CF3  DIV     
+  0CF4  PUSH    4
+  0CF9  MOD     
+  0CFA  LOAD    2
+  0CFC  SETF    
+L_0CFD:
+  0CFD  PUSH    35
+  0D02  PRINTC  
+  0D03  LOAD    0
+  0D05  PUSH    1
+  0D0A  ADD     
+  0D0B  STORE   0
+  0D0D  JMP     L_0C80
+L_0D10:
+  0D10  PRINTS  2    ; ' OK\n'
+  0D13  PUSH    -1641707383
+  0D18  GSTORE  0
+  0D1A  PUSH    0
+  0D1F  STORE   5
+L_0D21:
+  0D21  LOAD    5
+  0D23  PUSH    32
+  0D28  LT      
+  0D29  JZ      L_0D6D
+  0D2C  LOAD    5
+  0D2E  PUSH    0
+  0D33  PUSH    3
+  0D38  PIX     
+  0D39  LOAD    5
+  0D3B  PUSH    31
+  0D40  PUSH    3
+  0D45  PIX     
+  0D46  PUSH    0
+  0D4B  LOAD    5
+  0D4D  PUSH    3
+  0D52  PIX     
+  0D53  PUSH    31
+  0D58  LOAD    5
+  0D5A  PUSH    3
+  0D5F  PIX     
+  0D60  LOAD    5
+  0D62  PUSH    1
+  0D67  ADD     
+  0D68  STORE   5
+  0D6A  JMP     L_0D21
+L_0D6D:
+  0D6D  PUSH    0
+  0D72  STORE   6
+L_0D74:
+  0D74  LOAD    6
+  0D76  PUSH    10
+  0D7B  LT      
+  0D7C  JZ      L_0E24
+  0D7F  PUSH    0
+  0D84  STORE   7
+L_0D86:
+  0D86  LOAD    7
+  0D88  PUSH    6
+  0D8D  LT      
+  0D8E  JZ      L_0E17
+  0D91  CALL    L_0000, 0
+  0D95  STORE   8
+  0D97  LOAD    8
+  0D99  PUSH    2
+  0D9E  MOD     
+  0D9F  JZ      L_0E0A
+  0DA2  LOAD    8
+  0DA4  PUSH    0
+  0DA9  GT      
+  0DAA  JZ      L_0DB7
+  0DAD  PUSH    1
+  0DB2  STORE   9
+  0DB4  JMP     L_0DBE
+L_0DB7:
+  0DB7  PUSH    6
+  0DBC  STORE   9
+L_0DBE:
+  0DBE  LOAD    7
+  0DC0  PUSH    2
+  0DC5  MUL     
+  0DC6  PUSH    5
+  0DCB  ADD     
+  0DCC  LOAD    6
+  0DCE  PUSH    2
+  0DD3  MUL     
+  0DD4  PUSH    6
+  0DD9  ADD     
+  0DDA  LOAD    9
+  0DDC  CALL    L_012E, 3
+  0DE0  POP     
+  0DE1  PUSH    10
+  0DE6  LOAD    7
+  0DE8  SUB     
+  0DE9  PUSH    2
+  0DEE  MUL     
+  0DEF  PUSH    5
+  0DF4  ADD     
+  0DF5  LOAD    6
+  0DF7  PUSH    2
+  0DFC  MUL     
+  0DFD  PUSH    6
+  0E02  ADD     
+  0E03  LOAD    9
+  0E05  CALL    L_012E, 3
+  0E09  POP     
+L_0E0A:
+  0E0A  LOAD    7
+  0E0C  PUSH    1
+  0E11  ADD     
+  0E12  STORE   7
+  0E14  JMP     L_0D86
+L_0E17:
+  0E17  LOAD    6
+  0E19  PUSH    1
+  0E1E  ADD     
+  0E1F  STORE   6
+  0E21  JMP     L_0D74
+L_0E24:
+  0E24  PRINTS  4    ; 'ИЗОБРАЖЕНИЕ ВЫВЕДЕНО НА ЭКРАН\n'
+  0E27  PRINTS  5    ; 'САМОТЕСТ-2 '
+  0E2A  PUSH    53
+  0E2F  PUSH    5
+  0E34  X1      
+  0E35  PUSH    1696
+  0E3A  EQ      
+  0E3B  ASSERT  39
+  0E3E  PUSH    46
+  0E43  PRINTC  
+  0E44  PUSH    41
+  0E49  PUSH    5
+  0E4E  X1      
+  0E4F  PUSH    1312
+  0E54  EQ      
+  0E55  ASSERT  40
+  0E58  PUSH    44
+  0E5D  PUSH    3
+  0E62  X1      
+  0E63  PUSH    352
+  0E68  EQ      
+  0E69  ASSERT  41
+  0E6C  PUSH    46
+  0E71  PRINTC  
+  0E72  PUSH    -54
+  0E77  PUSH    5
+  0E7C  X1      
+  0E7D  PUSH    -1728
+  0E82  EQ      
+  0E83  ASSERT  42
+  0E86  PUSH    25
+  0E8B  PUSH    36
+  0E90  X1      
+  0E91  PUSH    400
+  0E96  EQ      
+  0E97  ASSERT  43
+  0E9A  PUSH    46
+  0E9F  PRINTC  
+  0EA0  PUSH    208
+  0EA5  PUSH    2
+  0EAA  X2      
+  0EAB  PUSH    832
+  0EB0  EQ      
+  0EB1  ASSERT  44
+  0EB4  PUSH    38
+  0EB9  PUSH    7
+  0EBE  X2      
+  0EBF  PUSH    4864
+  0EC4  EQ      
+  0EC5  ASSERT  45
+  0EC8  PUSH    46
+  0ECD  PRINTC  
+  0ECE  PUSH    199
+  0ED3  PUSH    7
+  0ED8  X2      
+  0ED9  PUSH    25472
+  0EDE  EQ      
+  0EDF  ASSERT  46
+  0EE2  PUSH    -2
+  0EE7  PUSH    1
+  0EEC  X2      
+  0EED  PUSH    -3
+  0EF2  EQ      
+  0EF3  ASSERT  47
+  0EF6  PUSH    46
+  0EFB  PRINTC  
+  0EFC  PUSH    6
+  0F01  PUSH    34
+  0F06  X2      
+  0F07  PUSH    24
+  0F0C  EQ      
+  0F0D  ASSERT  48
+  0F10  PUSH    121
+  0F15  PUSH    127
+  0F1A  X3      
+  0F1B  PUSH    127
+  0F20  EQ      
+  0F21  ASSERT  49
+  0F24  PUSH    46
+  0F29  PRINTC  
+  0F2A  PUSH    30
+  0F2F  PUSH    147
+  0F34  X3      
+  0F35  PUSH    159
+  0F3A  EQ      
+  0F3B  ASSERT  50
+  0F3E  PUSH    190
+  0F43  PUSH    248
+  0F48  X3      
+  0F49  PUSH    254
+  0F4E  EQ      
+  0F4F  ASSERT  51
+  0F52  PUSH    46
+  0F57  PRINTC  
+  0F58  PUSH    30
+  0F5D  PUSH    66
+  0F62  X3      
+  0F63  PUSH    94
+  0F68  EQ      
+  0F69  ASSERT  52
+  0F6C  PUSH    -80
+  0F71  PUSH    70
+  0F76  X3      
+  0F77  PUSH    -10
+  0F7C  EQ      
+  0F7D  ASSERT  53
+  0F80  PRINTS  2    ; ' OK\n'
+  0F83  PUSH    32
+  0F88  NEW     
+  0F89  GSTORE  3
+  0F8B  GLOAD   3
+  0F8D  PUSH    0
+  0F92  PUSH    65
+  0F97  SETF    
+  0F98  GLOAD   3
+  0F9A  PUSH    1
+  0F9F  PUSH    66
+  0FA4  SETF    
+  0FA5  GLOAD   3
+  0FA7  PUSH    2
+  0FAC  PUSH    67
+  0FB1  SETF    
+  0FB2  GLOAD   3
+  0FB4  PUSH    3
+  0FB9  PUSH    68
+  0FBE  SETF    
+  0FBF  GLOAD   3
+  0FC1  PUSH    4
+  0FC6  PUSH    69
+  0FCB  SETF    
+  0FCC  GLOAD   3
+  0FCE  PUSH    5
+  0FD3  PUSH    70
+  0FD8  SETF    
+  0FD9  GLOAD   3
+  0FDB  PUSH    6
+  0FE0  PUSH    71
+  0FE5  SETF    
+  0FE6  GLOAD   3
+  0FE8  PUSH    7
+  0FED  PUSH    72
+  0FF2  SETF    
+  0FF3  GLOAD   3
+  0FF5  PUSH    8
+  0FFA  PUSH    74
+  0FFF  SETF    
+  1000  GLOAD   3
+  1002  PUSH    9
+  1007  PUSH    75
+  100C  SETF    
+  100D  GLOAD   3
+  100F  PUSH    10
+  1014  PUSH    76
+  1019  SETF    
+  101A  GLOAD   3
+  101C  PUSH    11
+  1021  PUSH    77
+  1026  SETF    
+  1027  GLOAD   3
+  1029  PUSH    12
+  102E  PUSH    78
+  1033  SETF    
+  1034  GLOAD   3
+  1036  PUSH    13
+  103B  PUSH    80
+  1040  SETF    
+  1041  GLOAD   3
+  1043  PUSH    14
+  1048  PUSH    81
+  104D  SETF    
+  104E  GLOAD   3
+  1050  PUSH    15
+  1055  PUSH    82
+  105A  SETF    
+  105B  GLOAD   3
+  105D  PUSH    16
+  1062  PUSH    83
+  1067  SETF    
+  1068  GLOAD   3
+  106A  PUSH    17
+  106F  PUSH    84
+  1074  SETF    
+  1075  GLOAD   3
+  1077  PUSH    18
+  107C  PUSH    85
+  1081  SETF    
+  1082  GLOAD   3
+  1084  PUSH    19
+  1089  PUSH    86
+  108E  SETF    
+  108F  GLOAD   3
+  1091  PUSH    20
+  1096  PUSH    87
+  109B  SETF    
+  109C  GLOAD   3
+  109E  PUSH    21
+  10A3  PUSH    88
+  10A8  SETF    
+  10A9  GLOAD   3
+  10AB  PUSH    22
+  10B0  PUSH    89
+  10B5  SETF    
+  10B6  GLOAD   3
+  10B8  PUSH    23
+  10BD  PUSH    90
+  10C2  SETF    
+  10C3  GLOAD   3
+  10C5  PUSH    24
+  10CA  PUSH    50
+  10CF  SETF    
+  10D0  GLOAD   3
+  10D2  PUSH    25
+  10D7  PUSH    51
+  10DC  SETF    
+  10DD  GLOAD   3
+  10DF  PUSH    26
+  10E4  PUSH    52
+  10E9  SETF    
+  10EA  GLOAD   3
+  10EC  PUSH    27
+  10F1  PUSH    53
+  10F6  SETF    
+  10F7  GLOAD   3
+  10F9  PUSH    28
+  10FE  PUSH    54
+  1103  SETF    
+  1104  GLOAD   3
+  1106  PUSH    29
+  110B  PUSH    55
+  1110  SETF    
+  1111  GLOAD   3
+  1113  PUSH    30
+  1118  PUSH    56
+  111D  SETF    
+  111E  GLOAD   3
+  1120  PUSH    31
+  1125  PUSH    57
+  112A  SETF    
+  112B  PRINTS  6    ; 'КОД-1: '
+  112E  CALL    L_0000, 0
+  1132  POP     
+  1133  GLOAD   1
+  1135  PUSH    10007
+  113A  MOD     
+  113B  STORE   10
+  113D  GLOAD   0
+  113F  PUSH    65536
+  1144  DIV     
+  1145  STORE   11
+  1147  LOAD    10
+  1149  LOAD    11
+  114B  X1      
+  114C  LOAD    11
+  114E  PUSH    140
+  1153  X2      
+  1154  PUSH    7
+  1159  MUL     
+  115A  ADD     
+  115B  PUSH    -158
+  1160  LOAD    10
+  1162  X3      
+  1163  PUSH    13
+  1168  MUL     
+  1169  ADD     
+  116A  DUP     
+  116B  GLOAD   1
+  116D  ADD     
+  116E  GSTORE  1
+  1170  PUSH    11
+  1175  SWAP    
+  1176  SUB     
+  1177  PUSH    32
+  117C  MOD     
+  117D  PUSH    32
+  1182  ADD     
+  1183  PUSH    32
+  1188  MOD     
+  1189  GLOAD   3
+  118B  SWAP    
+  118C  GETF    
+  118D  PRINTC  
+  118E  CALL    L_0000, 0
+  1192  POP     
+  1193  GLOAD   1
+  1195  PUSH    10007
+  119A  MOD     
+  119B  STORE   10
+  119D  GLOAD   0
+  119F  PUSH    65536
+  11A4  DIV     
+  11A5  STORE   11
+  11A7  LOAD    10
+  11A9  LOAD    11
+  11AB  X1      
+  11AC  LOAD    11
+  11AE  PUSH    -17
+  11B3  X2      
+  11B4  PUSH    7
+  11B9  MUL     
+  11BA  ADD     
+  11BB  PUSH    -155
+  11C0  LOAD    10
+  11C2  X3      
+  11C3  PUSH    13
+  11C8  MUL     
+  11C9  ADD     
+  11CA  DUP     
+  11CB  GLOAD   1
+  11CD  ADD     
+  11CE  GSTORE  1
+  11D0  PUSH    30
+  11D5  SWAP    
+  11D6  SUB     
+  11D7  PUSH    32
+  11DC  MOD     
+  11DD  PUSH    32
+  11E2  ADD     
+  11E3  PUSH    32
+  11E8  MOD     
+  11E9  GLOAD   3
+  11EB  SWAP    
+  11EC  GETF    
+  11ED  PRINTC  
+  11EE  CALL    L_0000, 0
+  11F2  POP     
+  11F3  GLOAD   1
+  11F5  PUSH    10007
+  11FA  MOD     
+  11FB  STORE   10
+  11FD  GLOAD   0
+  11FF  PUSH    65536
+  1204  DIV     
+  1205  STORE   11
+  1207  LOAD    10
+  1209  LOAD    11
+  120B  X1      
+  120C  LOAD    11
+  120E  PUSH    -192
+  1213  X2      
+  1214  PUSH    7
+  1219  MUL     
+  121A  ADD     
+  121B  PUSH    -21
+  1220  LOAD    10
+  1222  X3      
+  1223  PUSH    13
+  1228  MUL     
+  1229  ADD     
+  122A  DUP     
+  122B  GLOAD   1
+  122D  ADD     
+  122E  GSTORE  1
+  1230  PUSH    23
+  1235  SWAP    
+  1236  SUB     
+  1237  PUSH    32
+  123C  MOD     
+  123D  PUSH    32
+  1242  ADD     
+  1243  PUSH    32
+  1248  MOD     
+  1249  GLOAD   3
+  124B  SWAP    
+  124C  GETF    
+  124D  PRINTC  
+  124E  CALL    L_0000, 0
+  1252  POP     
+  1253  GLOAD   1
+  1255  PUSH    10007
+  125A  MOD     
+  125B  STORE   10
+  125D  GLOAD   0
+  125F  PUSH    65536
+  1264  DIV     
+  1265  STORE   11
+  1267  LOAD    10
+  1269  LOAD    11
+  126B  X1      
+  126C  LOAD    11
+  126E  PUSH    -45
+  1273  X2      
+  1274  PUSH    7
+  1279  MUL     
+  127A  ADD     
+  127B  PUSH    -68
+  1280  LOAD    10
+  1282  X3      
+  1283  PUSH    13
+  1288  MUL     
+  1289  ADD     
+  128A  DUP     
+  128B  GLOAD   1
+  128D  ADD     
+  128E  GSTORE  1
+  1290  PUSH    2
+  1295  SWAP    
+  1296  SUB     
+  1297  PUSH    32
+  129C  MOD     
+  129D  PUSH    32
+  12A2  ADD     
+  12A3  PUSH    32
+  12A8  MOD     
+  12A9  GLOAD   3
+  12AB  SWAP    
+  12AC  GETF    
+  12AD  PRINTC  
+  12AE  PUSH    45
+  12B3  PRINTC  
+  12B4  CALL    L_0000, 0
+  12B8  POP     
+  12B9  GLOAD   1
+  12BB  PUSH    10007
+  12C0  MOD     
+  12C1  STORE   10
+  12C3  GLOAD   0
+  12C5  PUSH    65536
+  12CA  DIV     
+  12CB  STORE   11
+  12CD  LOAD    10
+  12CF  LOAD    11
+  12D1  X1      
+  12D2  LOAD    11
+  12D4  PUSH    254
+  12D9  X2      
+  12DA  PUSH    7
+  12DF  MUL     
+  12E0  ADD     
+  12E1  PUSH    -154
+  12E6  LOAD    10
+  12E8  X3      
+  12E9  PUSH    13
+  12EE  MUL     
+  12EF  ADD     
+  12F0  DUP     
+  12F1  GLOAD   1
+  12F3  ADD     
+  12F4  GSTORE  1
+  12F6  PUSH    20
+  12FB  SWAP    
+  12FC  SUB     
+  12FD  PUSH    32
+  1302  MOD     
+  1303  PUSH    32
+  1308  ADD     
+  1309  PUSH    32
+  130E  MOD     
+  130F  GLOAD   3
+  1311  SWAP    
+  1312  GETF    
+  1313  PRINTC  
+  1314  CALL    L_0000, 0
+  1318  POP     
+  1319  GLOAD   1
+  131B  PUSH    10007
+  1320  MOD     
+  1321  STORE   10
+  1323  GLOAD   0
+  1325  PUSH    65536
+  132A  DIV     
+  132B  STORE   11
+  132D  LOAD    10
+  132F  LOAD    11
+  1331  X1      
+  1332  LOAD    11
+  1334  PUSH    -156
+  1339  X2      
+  133A  PUSH    7
+  133F  MUL     
+  1340  ADD     
+  1341  PUSH    -229
+  1346  LOAD    10
+  1348  X3      
+  1349  PUSH    13
+  134E  MUL     
+  134F  ADD     
+  1350  DUP     
+  1351  GLOAD   1
+  1353  ADD     
+  1354  GSTORE  1
+  1356  PUSH    28
+  135B  SWAP    
+  135C  SUB     
+  135D  PUSH    32
+  1362  MOD     
+  1363  PUSH    32
+  1368  ADD     
+  1369  PUSH    32
+  136E  MOD     
+  136F  GLOAD   3
+  1371  SWAP    
+  1372  GETF    
+  1373  PRINTC  
+  1374  CALL    L_0000, 0
+  1378  POP     
+  1379  GLOAD   1
+  137B  PUSH    10007
+  1380  MOD     
+  1381  STORE   10
+  1383  GLOAD   0
+  1385  PUSH    65536
+  138A  DIV     
+  138B  STORE   11
+  138D  LOAD    10
+  138F  LOAD    11
+  1391  X1      
+  1392  LOAD    11
+  1394  PUSH    -65
+  1399  X2      
+  139A  PUSH    7
+  139F  MUL     
+  13A0  ADD     
+  13A1  PUSH    145
+  13A6  LOAD    10
+  13A8  X3      
+  13A9  PUSH    13
+  13AE  MUL     
+  13AF  ADD     
+  13B0  DUP     
+  13B1  GLOAD   1
+  13B3  ADD     
+  13B4  GSTORE  1
+  13B6  PUSH    25
+  13BB  SWAP    
+  13BC  SUB     
+  13BD  PUSH    32
+  13C2  MOD     
+  13C3  PUSH    32
+  13C8  ADD     
+  13C9  PUSH    32
+  13CE  MOD     
+  13CF  GLOAD   3
+  13D1  SWAP    
+  13D2  GETF    
+  13D3  PRINTC  
+  13D4  CALL    L_0000, 0
+  13D8  POP     
+  13D9  GLOAD   1
+  13DB  PUSH    10007
+  13E0  MOD     
+  13E1  STORE   10
+  13E3  GLOAD   0
+  13E5  PUSH    65536
+  13EA  DIV     
+  13EB  STORE   11
+  13ED  LOAD    10
+  13EF  LOAD    11
+  13F1  X1      
+  13F2  LOAD    11
+  13F4  PUSH    -178
+  13F9  X2      
+  13FA  PUSH    7
+  13FF  MUL     
+  1400  ADD     
+  1401  PUSH    -299
+  1406  LOAD    10
+  1408  X3      
+  1409  PUSH    13
+  140E  MUL     
+  140F  ADD     
+  1410  DUP     
+  1411  GLOAD   1
+  1413  ADD     
+  1414  GSTORE  1
+  1416  PUSH    15
+  141B  SWAP    
+  141C  SUB     
+  141D  PUSH    32
+  1422  MOD     
+  1423  PUSH    32
+  1428  ADD     
+  1429  PUSH    32
+  142E  MOD     
+  142F  GLOAD   3
+  1431  SWAP    
+  1432  GETF    
+  1433  PRINTC  
+  1434  PRINTS  8    ; '   ПРОВЕРКА: '
+  1437  GLOAD   1
+  1439  PUSH    893125566
+  143E  EQ      
+  143F  JZ      L_1448
+  1442  PRINTS  9    ; 'ДА\n'
+  1445  JMP     L_144B
+L_1448:
+  1448  PRINTS  10    ; 'НЕТ\n'
+L_144B:
+  144B  PRINTS  7    ; 'КОД-2: '
+  144E  MEMINFO 0
+  1450  PUSH    1009
+  1455  MUL     
+  1456  MEMINFO 1
+  1458  ADD     
+  1459  PUSH    31
+  145E  MUL     
+  145F  MEMINFO 2
+  1461  ADD     
+  1462  GSTORE  5
+  1464  GLOAD   5
+  1466  PUSH    32305
+  146B  MUL     
+  146C  PUSH    81392
+  1471  ADD     
+  1472  PUSH    4096
+  1477  DIV     
+  1478  PUSH    0
+  147D  SWAP    
+  147E  SUB     
+  147F  PUSH    32
+  1484  MOD     
+  1485  PUSH    32
+  148A  ADD     
+  148B  PUSH    32
+  1490  MOD     
+  1491  GLOAD   3
+  1493  SWAP    
+  1494  GETF    
+  1495  PRINTC  
+  1496  GLOAD   5
+  1498  PUSH    4465
+  149D  MUL     
+  149E  PUSH    89035
+  14A3  ADD     
+  14A4  PUSH    4096
+  14A9  DIV     
+  14AA  PUSH    14
+  14AF  SWAP    
+  14B0  SUB     
+  14B1  PUSH    32
+  14B6  MOD     
+  14B7  PUSH    32
+  14BC  ADD     
+  14BD  PUSH    32
+  14C2  MOD     
+  14C3  GLOAD   3
+  14C5  SWAP    
+  14C6  GETF    
+  14C7  PRINTC  
+  14C8  GLOAD   5
+  14CA  PUSH    46243
+  14CF  MUL     
+  14D0  PUSH    89006
+  14D5  ADD     
+  14D6  PUSH    4096
+  14DB  DIV     
+  14DC  PUSH    4
+  14E1  SWAP    
+  14E2  SUB     
+  14E3  PUSH    32
+  14E8  MOD     
+  14E9  PUSH    32
+  14EE  ADD     
+  14EF  PUSH    32
+  14F4  MOD     
+  14F5  GLOAD   3
+  14F7  SWAP    
+  14F8  GETF    
+  14F9  PRINTC  
+  14FA  GLOAD   5
+  14FC  PUSH    33625
+  1501  MUL     
+  1502  PUSH    53461
+  1507  ADD     
+  1508  PUSH    4096
+  150D  DIV     
+  150E  PUSH    27
+  1513  SWAP    
+  1514  SUB     
+  1515  PUSH    32
+  151A  MOD     
+  151B  PUSH    32
+  1520  ADD     
+  1521  PUSH    32
+  1526  MOD     
+  1527  GLOAD   3
+  1529  SWAP    
+  152A  GETF    
+  152B  PRINTC  
+  152C  PUSH    45
+  1531  PRINTC  
+  1532  GLOAD   5
+  1534  PUSH    14589
+  1539  MUL     
+  153A  PUSH    94030
+  153F  ADD     
+  1540  PUSH    4096
+  1545  DIV     
+  1546  PUSH    10
+  154B  SWAP    
+  154C  SUB     
+  154D  PUSH    32
+  1552  MOD     
+  1553  PUSH    32
+  1558  ADD     
+  1559  PUSH    32
+  155E  MOD     
+  155F  GLOAD   3
+  1561  SWAP    
+  1562  GETF    
+  1563  PRINTC  
+  1564  GLOAD   5
+  1566  PUSH    1913
+  156B  MUL     
+  156C  PUSH    49847
+  1571  ADD     
+  1572  PUSH    4096
+  1577  DIV     
+  1578  PUSH    22
+  157D  SWAP    
+  157E  SUB     
+  157F  PUSH    32
+  1584  MOD     
+  1585  PUSH    32
+  158A  ADD     
+  158B  PUSH    32
+  1590  MOD     
+  1591  GLOAD   3
+  1593  SWAP    
+  1594  GETF    
+  1595  PRINTC  
+  1596  GLOAD   5
+  1598  PUSH    47139
+  159D  MUL     
+  159E  PUSH    11326
+  15A3  ADD     
+  15A4  PUSH    4096
+  15A9  DIV     
+  15AA  PUSH    19
+  15AF  SWAP    
+  15B0  SUB     
+  15B1  PUSH    32
+  15B6  MOD     
+  15B7  PUSH    32
+  15BC  ADD     
+  15BD  PUSH    32
+  15C2  MOD     
+  15C3  GLOAD   3
+  15C5  SWAP    
+  15C6  GETF    
+  15C7  PRINTC  
+  15C8  GLOAD   5
+  15CA  PUSH    4955
+  15CF  MUL     
+  15D0  PUSH    41420
+  15D5  ADD     
+  15D6  PUSH    4096
+  15DB  DIV     
+  15DC  PUSH    8
+  15E1  SWAP    
+  15E2  SUB     
+  15E3  PUSH    32
+  15E8  MOD     
+  15E9  PUSH    32
+  15EE  ADD     
+  15EF  PUSH    32
+  15F4  MOD     
+  15F5  GLOAD   3
+  15F7  SWAP    
+  15F8  GETF    
+  15F9  PRINTC  
+  15FA  PRINTS  8    ; '   ПРОВЕРКА: '
+  15FD  GLOAD   5
+  15FF  PUSH    427999
+  1604  EQ      
+  1605  JZ      L_160E
+  1608  PRINTS  9    ; 'ДА\n'
+  160B  JMP     L_1611
+L_160E:
+  160E  PRINTS  10    ; 'НЕТ\n'
+L_1611:
+  1611  GLOAD   1
+  1613  PUSH    31
+  1618  MUL     
+  1619  GLOAD   5
+  161B  ADD     
+  161C  GSTORE  6
+  161E  PRINTS  12    ; 'ПОСЛАНИЕ ИНЖЕНЕРА: «'
+  1621  PUSH    100
+  1626  CALL    L_01D5, 1
+  162A  PRINTC  
+  162B  PUSH    131
+  1630  CALL    L_01D5, 1
+  1634  PRINTC  
+  1635  PUSH    54
+  163A  CALL    L_01D5, 1
+  163E  PRINTC  
+  163F  PUSH    40
+  1644  CALL    L_01D5, 1
+  1648  PRINTC  
+  1649  PUSH    118
+  164E  CALL    L_01D5, 1
+  1652  PRINTC  
+  1653  PUSH    54
+  1658  CALL    L_01D5, 1
+  165C  PRINTC  
+  165D  PUSH    132
+  1662  CALL    L_01D5, 1
+  1666  PRINTC  
+  1667  PUSH    12
+  166C  CALL    L_01D5, 1
+  1670  PRINTC  
+  1671  PUSH    113
+  1676  CALL    L_01D5, 1
+  167A  PRINTC  
+  167B  PUSH    65
+  1680  CALL    L_01D5, 1
+  1684  PRINTC  
+  1685  PUSH    132
+  168A  CALL    L_01D5, 1
+  168E  PRINTC  
+  168F  PUSH    126
+  1694  CALL    L_01D5, 1
+  1698  PRINTC  
+  1699  PUSH    21
+  169E  CALL    L_01D5, 1
+  16A2  PRINTC  
+  16A3  PUSH    94
+  16A8  CALL    L_01D5, 1
+  16AC  PRINTC  
+  16AD  PUSH    5
+  16B2  CALL    L_01D5, 1
+  16B6  PRINTC  
+  16B7  PUSH    127
+  16BC  CALL    L_01D5, 1
+  16C0  PRINTC  
+  16C1  PUSH    113
+  16C6  CALL    L_01D5, 1
+  16CA  PRINTC  
+  16CB  PUSH    84
+  16D0  CALL    L_01D5, 1
+  16D4  PRINTC  
+  16D5  PUSH    47
+  16DA  CALL    L_01D5, 1
+  16DE  PRINTC  
+  16DF  PUSH    34
+  16E4  CALL    L_01D5, 1
+  16E8  PRINTC  
+  16E9  PUSH    107
+  16EE  CALL    L_01D5, 1
+  16F2  PRINTC  
+  16F3  PUSH    59
+  16F8  CALL    L_01D5, 1
+  16FC  PRINTC  
+  16FD  PUSH    85
+  1702  CALL    L_01D5, 1
+  1706  PRINTC  
+  1707  PUSH    56
+  170C  CALL    L_01D5, 1
+  1710  PRINTC  
+  1711  PUSH    130
+  1716  CALL    L_01D5, 1
+  171A  PRINTC  
+  171B  PUSH    130
+  1720  CALL    L_01D5, 1
+  1724  PRINTC  
+  1725  PUSH    94
+  172A  CALL    L_01D5, 1
+  172E  PRINTC  
+  172F  PUSH    16
+  1734  CALL    L_01D5, 1
+  1738  PRINTC  
+  1739  PUSH    3
+  173E  CALL    L_01D5, 1
+  1742  PRINTC  
+  1743  PUSH    17
+  1748  CALL    L_01D5, 1
+  174C  PRINTC  
+  174D  PUSH    133
+  1752  CALL    L_01D5, 1
+  1756  PRINTC  
+  1757  PUSH    90
+  175C  CALL    L_01D5, 1
+  1760  PRINTC  
+  1761  PUSH    105
+  1766  CALL    L_01D5, 1
+  176A  PRINTC  
+  176B  PUSH    25
+  1770  CALL    L_01D5, 1
+  1774  PRINTC  
+  1775  PUSH    51
+  177A  CALL    L_01D5, 1
+  177E  PRINTC  
+  177F  PUSH    88
+  1784  CALL    L_01D5, 1
+  1788  PRINTC  
+  1789  PUSH    7
+  178E  CALL    L_01D5, 1
+  1792  PRINTC  
+  1793  PUSH    36
+  1798  CALL    L_01D5, 1
+  179C  PRINTC  
+  179D  PUSH    116
+  17A2  CALL    L_01D5, 1
+  17A6  PRINTC  
+  17A7  PUSH    78
+  17AC  CALL    L_01D5, 1
+  17B0  PRINTC  
+  17B1  PUSH    127
+  17B6  CALL    L_01D5, 1
+  17BA  PRINTC  
+  17BB  PUSH    13
+  17C0  CALL    L_01D5, 1
+  17C4  PRINTC  
+  17C5  PUSH    73
+  17CA  CALL    L_01D5, 1
+  17CE  PRINTC  
+  17CF  PUSH    139
+  17D4  CALL    L_01D5, 1
+  17D8  PRINTC  
+  17D9  PUSH    86
+  17DE  CALL    L_01D5, 1
+  17E2  PRINTC  
+  17E3  PUSH    55
+  17E8  CALL    L_01D5, 1
+  17EC  PRINTC  
+  17ED  PUSH    0
+  17F2  CALL    L_01D5, 1
+  17F6  PRINTC  
+  17F7  PUSH    52
+  17FC  CALL    L_01D5, 1
+  1800  PRINTC  
+  1801  PUSH    79
+  1806  CALL    L_01D5, 1
+  180A  PRINTC  
+  180B  PUSH    11
+  1810  CALL    L_01D5, 1
+  1814  PRINTC  
+  1815  PUSH    36
+  181A  CALL    L_01D5, 1
+  181E  PRINTC  
+  181F  PUSH    131
+  1824  CALL    L_01D5, 1
+  1828  PRINTC  
+  1829  PUSH    48
+  182E  CALL    L_01D5, 1
+  1832  PRINTC  
+  1833  PUSH    7
+  1838  CALL    L_01D5, 1
+  183C  PRINTC  
+  183D  PUSH    27
+  1842  CALL    L_01D5, 1
+  1846  PRINTC  
+  1847  PUSH    113
+  184C  CALL    L_01D5, 1
+  1850  PRINTC  
+  1851  PUSH    61
+  1856  CALL    L_01D5, 1
+  185A  PRINTC  
+  185B  PUSH    92
+  1860  CALL    L_01D5, 1
+  1864  PRINTC  
+  1865  PUSH    52
+  186A  CALL    L_01D5, 1
+  186E  PRINTC  
+  186F  PUSH    30
+  1874  CALL    L_01D5, 1
+  1878  PRINTC  
+  1879  PUSH    125
+  187E  CALL    L_01D5, 1
+  1882  PRINTC  
+  1883  PUSH    26
+  1888  CALL    L_01D5, 1
+  188C  PRINTC  
+  188D  PUSH    64
+  1892  CALL    L_01D5, 1
+  1896  PRINTC  
+  1897  PUSH    61
+  189C  CALL    L_01D5, 1
+  18A0  PRINTC  
+  18A1  PUSH    101
+  18A6  CALL    L_01D5, 1
+  18AA  PRINTC  
+  18AB  PUSH    108
+  18B0  CALL    L_01D5, 1
+  18B4  PRINTC  
+  18B5  PUSH    131
+  18BA  CALL    L_01D5, 1
+  18BE  PRINTC  
+  18BF  PUSH    99
+  18C4  CALL    L_01D5, 1
+  18C8  PRINTC  
+  18C9  PUSH    115
+  18CE  CALL    L_01D5, 1
+  18D2  PRINTC  
+  18D3  PUSH    85
+  18D8  CALL    L_01D5, 1
+  18DC  PRINTC  
+  18DD  PUSH    44
+  18E2  CALL    L_01D5, 1
+  18E6  PRINTC  
+  18E7  PUSH    88
+  18EC  CALL    L_01D5, 1
+  18F0  PRINTC  
+  18F1  PUSH    119
+  18F6  CALL    L_01D5, 1
+  18FA  PRINTC  
+  18FB  PUSH    70
+  1900  CALL    L_01D5, 1
+  1904  PRINTC  
+  1905  PUSH    55
+  190A  CALL    L_01D5, 1
+  190E  PRINTC  
+  190F  PUSH    21
+  1914  CALL    L_01D5, 1
+  1918  PRINTC  
+  1919  PUSH    135
+  191E  CALL    L_01D5, 1
+  1922  PRINTC  
+  1923  PUSH    22
+  1928  CALL    L_01D5, 1
+  192C  PRINTC  
+  192D  PUSH    5
+  1932  CALL    L_01D5, 1
+  1936  PRINTC  
+  1937  PUSH    21
+  193C  CALL    L_01D5, 1
+  1940  PRINTC  
+  1941  PUSH    133
+  1946  CALL    L_01D5, 1
+  194A  PRINTC  
+  194B  PRINTS  13    ; '»\n'
+  194E  PRINTS  11    ; 'КОНЕЦ ПРОГРАММЫ\n'
+  1951  HALT    
