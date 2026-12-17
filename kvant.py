@@ -546,18 +546,118 @@ class VM:
     def op_halt(self, args):
         self.halted = True
 
-    # TODO 3.5  Напишите остальные обработчики. Имена: op_pop, op_dup, op_swap,
-    #   op_add, op_sub, op_mul, op_div, op_mod, op_neg, op_eq, op_lt, op_gt, op_not,
-    #   op_load, op_store, op_gload, op_gstore, op_jmp, op_jz, op_jnz,
-    #   op_print, op_printc, op_assert                                  (глава 3)
-    #   op_call, op_ret, op_new, op_getf, op_setf, op_len, op_meminfo, op_pix (глава 4)
-    #
-    # Пример для разгона:
-    #
-    #   def op_add(self, args):
-    #       b = self.pop_int()          # вершина — второй операнд!
-    #       a = self.pop_int()
-    #       self.push(wrap32(a + b))
+
+
+
+    def op_pop(self, args):
+        self.pop()
+
+    def op_dup(self, args):
+        v = self.pop()
+        self.push(v)
+        self.push(v)
+
+    def op_swap(self, args):
+        b = self.pop()
+        a = self.pop()
+        self.push(b)
+        self.push(a)
+
+    def op_add(self, args):
+        b = self.pop_int()
+        a = self.pop_int()
+        self.push(wrap32(a + b))
+
+    def op_sub(self, args):
+        b = self.pop_int()
+        a = self.pop_int()
+        self.push(wrap32(a - b))
+
+    def op_mul(self, args):
+        b = self.pop_int()
+        a = self.pop_int()
+        self.push(wrap32(a * b))
+
+    def op_div(self, args):
+        b = self.pop_int()
+        a = self.pop_int()
+        self.push(wrap32(java_div(a, b)))
+
+    def op_mod(self, args):
+        b = self.pop_int()
+        a = self.pop_int()
+        self.push(wrap32(java_mod(a, b)))
+
+    def op_neg(self, args):
+        a = self.pop_int()
+        self.push(wrap32(-a))
+
+    def op_eq(self, args):
+        b = self.pop_int()
+        a = self.pop_int()
+        self.push(1 if a == b else 0)
+
+    def op_lt(self, args):
+        b = self.pop_int()
+        a = self.pop_int()
+        self.push(1 if a < b else 0)
+
+    def op_gt(self, args):
+        b = self.pop_int()
+        a = self.pop_int()
+        self.push(1 if a > b else 0)
+
+    def op_not(self, args):
+        a = self.pop_int()
+        self.push(1 if a == 0 else 0)
+
+    def op_load(self, args):
+        n = args[0]
+        if not (0 <= n < NLOCALS):
+            raise VMError('неверный индекс локальной (0…15)')
+        self.push(self.frame.locals[n])
+
+    def op_store(self, args):
+        n = args[0]
+        if not (0 <= n < NLOCALS):
+            raise VMError('неверный индекс локальной (0…15)')
+        self.frame.locals[n] = self.pop()
+
+    def op_gload(self, args):
+        n = args[0]
+        if not (0 <= n < len(self.globals)):
+            raise VMError('неверный индекс глобальной')
+        self.push(self.globals[n])
+
+    def op_gstore(self, args):
+        n = args[0]
+        if not (0 <= n < len(self.globals)):
+            raise VMError('неверный индекс глобальной')
+        self.globals[n] = self.pop()
+
+    def op_jmp(self, args):
+        self.pc = args[0]
+
+    def op_jz(self, args):
+        a = self.pop_int()
+        if a == 0:
+            self.pc = args[0]
+
+    def op_jnz(self, args):
+        a = self.pop_int()
+        if a != 0:
+            self.pc = args[0]
+
+    def op_print(self, args):
+        self.write(str(self.pop_int()))
+
+    def op_printc(self, args):
+        self.write(chr(self.pop_int()))
+
+    def op_assert(self, args):
+        a = self.pop_int()
+        if not a:
+            raise VMError(f'ASSERT {args[0]} не прошёл')
 
     # ── ГЛАВА 6: корни ──────────────────────────────────────────────────
     def roots(self):
