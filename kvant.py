@@ -756,8 +756,10 @@ class VM:
     def roots(self):
         """Все значения, с которых сборщик начинает обход:
         стек операндов, локальные ВСЕХ кадров, глобальные."""
-        # TODO 6.1  Удобно сделать генератором:  yield from self.stack  и т. д.
-        raise NotImplementedError('Глава 6: VM.roots')
+        yield from self.stack
+        for frame in self.frames:
+            yield from frame.locals
+        yield from self.globals
 
 
 def _short(v):
