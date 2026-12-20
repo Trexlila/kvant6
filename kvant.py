@@ -374,18 +374,33 @@ class Heap:
         self.allocated += 1
         self.log.append((vm.steps, self.used, 'alloc'))
         return obj
-        # TODO 6.3  Перед созданием: если не no_limit и used + (n+1) > capacity —
-        #           self.collect(vm); если места всё равно нет — VMError('OUT OF MEMORY').
 
     def collect(self, vm):
         """Сборка мусора «пометка и очистка» (mark & sweep). Глава 6."""
-        # TODO 6.2  1) gc_count += 1, запись в log (vm.steps, used, 'gc_before')
-        #           2) пометка: обойти всё достижимое из vm.roots()
-        #              (без рекурсии Python — используйте список-«очередь дел»)
-        #           3) очистка: непомеченные -> alive = False, вернуть их слоты,
-        #              помеченным снять пометку
-        #           4) запись в log (vm.steps, used, 'gc_after')
-        raise NotImplementedError('Глава 6: Heap.collect')
+        self.gc_count += 1
+        self.log.append((vm.steps, self.used, 'gc_before'))
+
+        # 1. Пометка: обходим всё достижимое из корней
+        work = list(vm.roots())
+        while work:
+            v = work.pop()
+            if isinstance(v, HeapObject) and v.alive and not v.marked:
+                v.marked = True
+                work.extend(v.items)
+
+        # 2. Очистка: непомеченные — мусор
+        for obj in self.objects:
+            if obj.alive and not obj.marked:
+                obj.alive = False
+                self.used -= len(obj.items) + 1
+                self.freed += 1
+            elif obj.alive and obj.marked:
+                obj.marked = False
+
+        # Убираем освобождённые из списка объектов
+        self.objects = [o for o in self.objects if o.alive]
+
+        self.log.append((vm.steps, self.used, 'gc_after'))
 
 
 # ════════════════════════════════════════════════════════════════════════
