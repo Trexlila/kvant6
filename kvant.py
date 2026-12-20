@@ -607,8 +607,8 @@ class VM:
         self.push(wrap32(-a))
 
     def op_eq(self, args):
-        b = self.pop_int()
-        a = self.pop_int()
+        b = self.pop()
+        a = self.pop()
         self.push(1 if a == b else 0)
 
     def op_lt(self, args):
@@ -653,12 +653,12 @@ class VM:
         self.pc = args[0]
 
     def op_jz(self, args):
-        a = self.pop_int()
+        a = self.pop()
         if a == 0:
             self.pc = args[0]
 
     def op_jnz(self, args):
-        a = self.pop_int()
+        a = self.pop()
         if a != 0:
             self.pc = args[0]
 
@@ -716,6 +716,28 @@ class VM:
         if not (0 <= idx < len(obj.items)):
             raise VMError('индекс вне границ')
         obj.items[idx] = v
+
+    def op_meminfo(self, args):
+        kind = args[0]
+        h = self.heap
+        if kind == 0:
+            self.push(h.gc_count)
+        elif kind == 1:
+            self.push(h.used)
+        elif kind == 2:
+            self.push(h.peak)
+        elif kind == 3:
+            self.push(h.capacity)
+        else:
+            raise VMError(f'MEMINFO: неизвестный параметр {kind}')
+
+    def op_pix(self, args):
+        c = self.pop_int()
+        y = self.pop_int()
+        x = self.pop_int()
+        if not (0 <= x < 32 and 0 <= y < 32):
+            raise VMError('PIX: координаты вне экрана')
+        self.screen[y][x] = c
 
     # ── ГЛАВА 6: корни ──────────────────────────────────────────────────
     def roots(self):
